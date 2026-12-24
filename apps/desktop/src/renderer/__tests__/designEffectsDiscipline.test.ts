@@ -16,6 +16,7 @@ const HAIRLINE_LAYER = /^(?:inset_)?-?[\d.]+(?:px)?_-?[\d.]+(?:px)?_0(?:px)?(?:_
 
 const SHADOW_REGISTRY: Registry = {
   'components/branding/ThemeBrandLockup.tsx': { count: 1, reason: '品牌图标的投影' },
+  'customEffects/customEffects.css': { count: 1, reason: '自定义角色与输入框的分离投影（界面特效）' },
   'components/settings/WorkLouderCodexKeyboardLayout.tsx': { count: 1, reason: '硬件示意图的摇杆帽' },
   'features/cc-agent/lib/runningIndicatorPalette.ts': { count: 3, reason: '光球状态动画的外圈柔光（§2 Orb status palette、§6，2026-12-01 负责人要求；浅色一层、深色两层）' },
   'features/cc-agent/workdir-browse/PdfPreview.tsx': { count: 1, reason: '白色 PDF 页面与浅色底几乎同色，靠阴影分出纸张边界' },
@@ -23,6 +24,7 @@ const SHADOW_REGISTRY: Registry = {
 };
 
 const GRADIENT_REGISTRY: Record<string, { count: number; reason: string }> = {
+  'customEffects/customEffects.css': { count: 1, reason: '自定义背景动效开启时的输入框底栏渐隐遮罩' },
   'components/chat/AgentMessage.tsx': { count: 1, reason: 'Agent 汇报折叠正文的边缘渐隐遮罩（§2 collapsed-body masks）' },
   'components/chat/ChatAudioCard.tsx': { count: 1, reason: '没有封面的音频占位（2026-11-07 用户裁决保留）' },
   'components/chat/GhostToolCard.tsx': { count: 1, reason: 'GhostTool 闪光（exceptions/color.md §15.4）' },

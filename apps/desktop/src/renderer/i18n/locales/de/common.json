@@ -2726,6 +2726,25 @@
           "openSettings": "Zu den Darstellungseinstellungen"
         }
       },
+      "customEffects": {
+        "composer": {
+          "label": "Composer-Zeichen",
+          "options": {
+            "off": "Keine",
+            "whale": "Wal-Dame",
+            "dario": "Dario Amodei"
+          }
+        },
+        "background": {
+          "label": "Hintergrundeffekt",
+          "options": {
+            "off": "Keine",
+            "rain": "Nachtregen & Blitz",
+            "galaxy": "Rotierende Galaxie",
+            "kerr": "Gargantua-Schwarzes Loch"
+          }
+        }
+      },
       "appIcon": {
         "label": "Dock-Symbol",
         "description": "Wähle das Symbol, das die App im Dock verwendet",

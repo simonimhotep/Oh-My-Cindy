@@ -51,6 +51,7 @@ import { LayoutResetControl } from './LayoutResetControl';
 import { UserBubbleSettings } from './UserBubbleSettings';
 import { SETTINGS_PAGE_TITLE_CLASS, SettingsBlock, SettingsCard, SettingsField, SettingsRow, SettingsSection } from '@/components/ui/settings-rows';
 import { WallpaperSection } from './WallpaperSection';
+import { CustomEffectsSettings } from '@/customEffects/CustomEffectsSettings';
 import {
   APPEARANCE_LIMITS,
   DEFAULT_TERMINAL_FONT_FAMILY,
@@ -682,6 +683,8 @@ export function AppearanceSection() {
                 }
               />
             ) : null}
+
+            <CustomEffectsSettings />
 
             {window.electronAPI?.platform === 'darwin' ? (
               <SettingsRow

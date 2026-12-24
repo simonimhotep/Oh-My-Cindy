@@ -2688,6 +2688,25 @@
           "openSettings": "往外观之设"
         }
       },
+      "customEffects": {
+        "composer": {
+          "label": "输入框角色",
+          "options": {
+            "off": "无",
+            "whale": "鲸鱼娘",
+            "dario": "Dario Amodei"
+          }
+        },
+        "background": {
+          "label": "背景动效",
+          "options": {
+            "off": "无",
+            "rain": "夜雨惊雷",
+            "galaxy": "旋转银河系",
+            "kerr": "卡冈图雅黑洞"
+          }
+        }
+      },
       "appIcon": {
         "label": "Dock 之标",
         "description": "择应用于 Dock 所用之标",

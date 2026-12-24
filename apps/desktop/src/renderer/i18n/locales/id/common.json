@@ -2723,6 +2723,25 @@
           "openSettings": "Buka pengaturan tampilan"
         }
       },
+      "customEffects": {
+        "composer": {
+          "label": "Karakter composer",
+          "options": {
+            "off": "Tidak ada",
+            "whale": "Putri Paus",
+            "dario": "Dario Amodei"
+          }
+        },
+        "background": {
+          "label": "Efek latar",
+          "options": {
+            "off": "Tidak ada",
+            "rain": "Hujan malam & petir",
+            "galaxy": "Galaksi berputar",
+            "kerr": "Lubang hitam Gargantua"
+          }
+        }
+      },
       "appIcon": {
         "label": "Ikon Dock",
         "description": "Pilih ikon yang dipakai aplikasi di Dock",

@@ -2,6 +2,10 @@
 
 import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import {
+  _resetCustomEffectsPreferencesForTests,
+  setCustomBackgroundEffect,
+} from '@/customEffects/customEffectsPreferences';
 import { WinterSnow } from '../WinterDecor';
 
 const worker = vi.hoisted(() => ({ postMessage: vi.fn(), terminate: vi.fn() }));
@@ -16,6 +20,8 @@ const canvasPrototype = HTMLCanvasElement.prototype;
 const original = Object.getOwnPropertyDescriptor(canvasPrototype, 'transferControlToOffscreen');
 
 beforeEach(() => {
+  localStorage.clear();
+  _resetCustomEffectsPreferencesForTests();
   vi.spyOn(document, 'hasFocus').mockReturnValue(true);
   width = 800;
   vi.stubGlobal('Worker', class {});
@@ -30,6 +36,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  _resetCustomEffectsPreferencesForTests();
   delete document.documentElement.dataset.wallpaperMotion;
   delete document.documentElement.dataset.wallpaperPlaying;
   if (original) Object.defineProperty(canvasPrototype, 'transferControlToOffscreen', original);
@@ -135,4 +142,33 @@ it('keeps one static surface until compositing, visibility, motion and size all 
   unmount();
   expect(unsubscribe).toHaveBeenCalledOnce();
   expect(worker.terminate).toHaveBeenCalledOnce();
+});
+
+it('unmounts seasonal snow while a custom background is active and restores it when turned off', () => {
+  const view = render(<WinterSnow />);
+  expect(view.container.querySelector('.winter-field')).not.toBeNull();
+
+  act(() => setCustomBackgroundEffect('rain'));
+  expect(view.container.querySelector('.winter-field')).toBeNull();
+  expect(worker.terminate).toHaveBeenCalled();
+
+  act(() => setCustomBackgroundEffect('off'));
+  expect(view.container.querySelector('.winter-field')).not.toBeNull();
+});
+
+it.each(['secondaryWindow=1', 'sidebarWindow=1'])('keeps global seasonal snow mutual exclusion in auxiliary window %s', (query) => {
+  const previous = window.location.href;
+  window.history.replaceState(window.history.state, '', `/?${query}`);
+  try {
+    const view = render(<WinterSnow />);
+    expect(view.container.querySelector('.winter-field')).not.toBeNull();
+
+    act(() => setCustomBackgroundEffect('rain'));
+    expect(view.container.querySelector('.winter-field')).toBeNull();
+
+    act(() => setCustomBackgroundEffect('off'));
+    expect(view.container.querySelector('.winter-field')).not.toBeNull();
+  } finally {
+    window.history.replaceState(window.history.state, '', previous);
+  }
 });

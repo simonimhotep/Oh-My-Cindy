@@ -2774,6 +2774,25 @@
           "openSettings": "Abrir configurações de aparência"
         }
       },
+      "customEffects": {
+        "composer": {
+          "label": "Personagem do compositor",
+          "options": {
+            "off": "Nenhum",
+            "whale": "Menina baleia",
+            "dario": "Dario Amodei"
+          }
+        },
+        "background": {
+          "label": "Efeito de fundo",
+          "options": {
+            "off": "Nenhum",
+            "rain": "Chuva noturna e raios",
+            "galaxy": "Galáxia giratória",
+            "kerr": "Buraco negro Gargantua"
+          }
+        }
+      },
       "appIcon": {
         "label": "Ícone do Dock",
         "description": "Escolha o ícone que o app usa no Dock",

@@ -2688,6 +2688,25 @@
           "openSettings": "外観設定を開く"
         }
       },
+      "customEffects": {
+        "composer": {
+          "label": "入力欄のキャラクター",
+          "options": {
+            "off": "なし",
+            "whale": "クジラ娘",
+            "dario": "Dario Amodei"
+          }
+        },
+        "background": {
+          "label": "背景エフェクト",
+          "options": {
+            "off": "なし",
+            "rain": "夜雨と稲妻",
+            "galaxy": "回転する銀河",
+            "kerr": "ガルガンチュア・ブラックホール"
+          }
+        }
+      },
       "appIcon": {
         "label": "Dock アイコン",
         "description": "Dock に表示するアプリのアイコンを選択します",
