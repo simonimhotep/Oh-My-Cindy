@@ -1,5 +1,6 @@
 import type { Editor } from '@tiptap/react';
 import { useEffect, useMemo, useRef } from 'react';
+import { useCustomEffectsPreferences } from '@/customEffects/customEffectsPreferences';
 import { useActiveLimitedAppearance, useLimitedAppearanceMascot } from '@/hooks/useLimitedAppearancePreference';
 import { WinterMascot } from './WinterMascot';
 import { WinterSnowcapArt } from './WinterSnowcapArt';
@@ -15,6 +16,12 @@ export function winterSnowShouldRun(width: number, height: number, shown: boolea
 }
 
 export function WinterSnow() {
+  const { background } = useCustomEffectsPreferences();
+  if (background !== 'off') return null;
+  return <WinterSnowField />;
+}
+
+function WinterSnowField() {
   const fieldRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

@@ -2734,6 +2734,25 @@
           "openSettings": "Open appearance settings"
         }
       },
+      "customEffects": {
+        "composer": {
+          "label": "Composer character",
+          "options": {
+            "off": "None",
+            "whale": "Whale Girl",
+            "dario": "Dario Amodei"
+          }
+        },
+        "background": {
+          "label": "Background effect",
+          "options": {
+            "off": "None",
+            "rain": "Night rain & lightning",
+            "galaxy": "Rotating galaxy",
+            "kerr": "Gargantua black hole"
+          }
+        }
+      },
       "appIcon": {
         "label": "Dock icon",
         "description": "Choose the icon the app uses in the Dock",

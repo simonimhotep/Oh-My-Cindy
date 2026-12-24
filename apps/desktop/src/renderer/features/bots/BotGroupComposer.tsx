@@ -19,6 +19,8 @@ import { ComposerCard, COMPOSER_CONTENT_CLASS } from '@/components/new-chat/Comp
 import { SendButton } from '@/components/new-chat/SendButton';
 import { ComposerPetSlot } from '@/cindy-brain/ComposerPetSlot';
 import { WinterFieldCap } from '@/components/xmas/WinterDecor';
+import { ComposerEffects } from '@/customEffects/ComposerEffects';
+import { useCustomEffectsPreferences } from '@/customEffects/customEffectsPreferences';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -247,6 +249,8 @@ export function BotGroupComposer({
 }) {
   const { t } = useTranslation();
   const { preference: sendShortcutPreference } = useComposerSendShortcutPreference();
+  const { composer: customComposerEffect } = useCustomEffectsPreferences();
+  const customComposerActive = customComposerEffect !== 'off';
   const thread = mode === 'thread';
   const [winterField, setWinterField] = useState<HTMLDivElement | null>(null);
   const threadAttempt = useBotGroupThreadReplyAttempt(thread ? draftKey : null);
@@ -934,7 +938,10 @@ export function BotGroupComposer({
         {mention.list}
         <div ref={setWinterField} className="relative w-full">
           <ComposerPetSlot scope={thread ? null : groupId} field={winterField} activity={running ? 'running' : error ? 'failed' : 'idle'}>
-            {active => <WinterFieldCap field={winterField} mascot={!active && !thread} busy={running} />}
+            {active => <>
+              {!customComposerActive && <WinterFieldCap field={winterField} mascot={!active && !thread} busy={running} />}
+              <ComposerEffects effect={customComposerEffect} hidden={active} />
+            </>}
           </ComposerPetSlot>
           <ComposerCard className={cn(COMPOSER_CONTENT_CLASS, 'gap-2')}>
           {dragOver ? (

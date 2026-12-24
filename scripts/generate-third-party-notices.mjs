@@ -1190,6 +1190,16 @@ function buildDesktopCommonEntries(apacheText, sharpPackageNames) {
     }),
   );
 
+  entries.push(
+    bundledComponent({
+      name: "Whale Girl character artwork (vendored)",
+      version: "bundled",
+      license: "MIT",
+      url: "https://github.com/vlln/whale-girl",
+      licenseText: MIT_TEXT("MIT License\n\nCopyright (c) 2026 Sam Gao (vlln)"),
+    }),
+  );
+
   entries.push(...buildProviderBrandingEntries());
 
   return entries;

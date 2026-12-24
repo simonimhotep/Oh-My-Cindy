@@ -2696,6 +2696,25 @@
           "openSettings": "외관 설정 열기"
         }
       },
+      "customEffects": {
+        "composer": {
+          "label": "입력창 캐릭터",
+          "options": {
+            "off": "없음",
+            "whale": "고래 소녀",
+            "dario": "Dario Amodei"
+          }
+        },
+        "background": {
+          "label": "배경 효과",
+          "options": {
+            "off": "없음",
+            "rain": "밤비와 번개",
+            "galaxy": "회전하는 은하수",
+            "kerr": "가르강튀아 블랙홀"
+          }
+        }
+      },
       "appIcon": {
         "label": "Dock 아이콘",
         "description": "Dock에 표시할 앱 아이콘을 선택합니다",

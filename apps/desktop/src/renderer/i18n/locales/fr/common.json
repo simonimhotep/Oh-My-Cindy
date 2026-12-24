@@ -2782,6 +2782,25 @@
           "openSettings": "Ouvrir les réglages d’apparence"
         }
       },
+      "customEffects": {
+        "composer": {
+          "label": "Personnage du compositeur",
+          "options": {
+            "off": "Aucun",
+            "whale": "Fille baleine",
+            "dario": "Dario Amodei"
+          }
+        },
+        "background": {
+          "label": "Effet d’arrière-plan",
+          "options": {
+            "off": "Aucun",
+            "rain": "Pluie nocturne et éclairs",
+            "galaxy": "Galaxie rotative",
+            "kerr": "Trou noir Gargantua"
+          }
+        }
+      },
       "appIcon": {
         "label": "Icône du Dock",
         "description": "Choisissez l’icône utilisée par l’app dans le Dock",

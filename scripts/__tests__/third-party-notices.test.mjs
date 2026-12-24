@@ -717,6 +717,31 @@ test("desktop resources include both open-source and restricted disclosures", ()
   );
 });
 
+test("custom effect character artwork is disclosed in desktop notices", () => {
+  for (const artifact of ["desktop-win", "desktop-macos", "desktop-linux"]) {
+    const notice = read(`docs/legal/notices/${artifact}.txt`);
+    assert.match(notice, /Whale Girl character artwork \(vendored\)/);
+    assert.match(notice, /Copyright \(c\) 2026 Sam Gao \(vlln\)/);
+    assert.match(notice, /https:\/\/github\.com\/vlln\/whale-girl/);
+    assert.match(notice, /Permission is hereby granted, free of charge/);
+    const sbom = JSON.parse(read(`docs/legal/notices/sbom/${artifact}.spdx.json`));
+    const component = sbom.packages.find(
+      pkg => pkg.name === "Whale Girl character artwork (vendored)",
+    );
+    assert.ok(component, `${artifact} inventories the whale artwork`);
+    assert.equal(component.versionInfo, "bundled");
+    assert.equal(component.licenseDeclared, "MIT");
+  }
+  for (const file of [
+    "apps/desktop/resources/THIRD-PARTY-NOTICES.txt",
+    "docs/legal/notices/THIRD-PARTY-NOTICES.txt",
+  ]) {
+    const notice = read(file);
+    assert.match(notice, /Whale Girl character artwork \(vendored\)/);
+    assert.match(notice, /Copyright \(c\) 2026 Sam Gao \(vlln\)/);
+  }
+});
+
 test("all shipped desktop notices contain the complete pinned OpenCodex license", () => {
   const upstream = JSON.parse(read("packages/model-compat/UPSTREAM.json"));
   const license = read("packages/model-compat/LICENSE.opencodex").replace(/\r\n/g, "\n").trim();

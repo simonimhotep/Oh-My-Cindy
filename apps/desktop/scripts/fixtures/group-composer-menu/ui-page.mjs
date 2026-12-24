@@ -44,6 +44,10 @@ export default {
   },
   cases: {
     default: { about: 'Group + menu with its short description' },
+    'custom-effects': {
+      about: 'The selected custom composer character replaces the seasonal mascot',
+      storage: { 'appearance.customComposerEffect': 'whale' },
+    },
     steps: { about: 'Group + menu with a wrapping step-by-step description', data: { divisionSteps: true } },
     'custom-font': {
       about: 'An explicitly selected UI font retains precedence over the repaired fallback',
@@ -51,6 +55,14 @@ export default {
     },
   },
   async check(page, ui) {
+    if (ui.case === 'custom-effects') {
+      const characters = page.locator('[data-effect]');
+      assert.equal(await characters.count(), 1);
+      assert.equal(await characters.first().getAttribute('data-effect'), 'whale');
+      assert.equal(await page.locator('.winter-cap, .winter-mascot').count(), 0);
+      await ui.capture('custom-effect');
+      return;
+    }
     const trigger = page.getByRole('button', { name: await ui.t('bots.groupChat.composer.more'), exact: true });
     await trigger.click();
     const menu = page.getByRole('menu');

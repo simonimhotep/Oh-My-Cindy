@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "cindy-desktop-linux",
-  "documentNamespace": "https://cindy.app/spdx/desktop-linux/7171150d465fdb60c837958a29469b92299cfc73db40fd296eb0c8e258431a66",
+  "documentNamespace": "https://cindy.app/spdx/desktop-linux/d014ed7a681622bcb6abefd3cc73536c1ee15f7fa7490ac9e7e0587051c79ee2",
   "creationInfo": {
-    "created": "2026-12-22T03:42:04Z",
+    "created": "2026-12-22T05:19:28Z",
     "creators": [
       "Tool: scripts/generate-third-party-notices.mjs"
     ]
@@ -193,8 +193,8 @@
     },
     {
       "name": "pi coding agent (runtime-downloaded binary)",
-      "SPDXID": "SPDXRef-Package-4425815f48d86074",
-      "versionInfo": "1.10.0",
+      "SPDXID": "SPDXRef-Package-bfba05aa8559ab39",
+      "versionInfo": "1.11.0",
       "downloadLocation": "https://github.com/earendil-works/pi",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
@@ -266,6 +266,16 @@
       "SPDXID": "SPDXRef-Package-c675a4f80195e3e9",
       "versionInfo": "2.4.6",
       "downloadLocation": "https://github.com/Tencent/openclaw-weixin/tree/v2.4.6",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "Whale Girl character artwork (vendored)",
+      "SPDXID": "SPDXRef-Package-22b76b238485be43",
+      "versionInfo": "bundled",
+      "downloadLocation": "https://github.com/vlln/whale-girl",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT",
       "licenseDeclared": "MIT",
@@ -16329,7 +16339,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-Package-4425815f48d86074"
+      "relatedSpdxElement": "SPDXRef-Package-bfba05aa8559ab39"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -16365,6 +16375,11 @@
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
       "relatedSpdxElement": "SPDXRef-Package-c675a4f80195e3e9"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-Package-22b76b238485be43"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",

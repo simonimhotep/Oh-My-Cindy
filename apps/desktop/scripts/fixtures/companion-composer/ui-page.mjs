@@ -77,6 +77,10 @@ export default {
       about:
         'Empty/text/attachment action switch, stable target, keyboard send, call return and stop/queue',
     },
+    'custom-effects': {
+      about: 'The selected custom composer character replaces the seasonal mascot',
+      storage: { 'appearance.customComposerEffect': 'whale' },
+    },
     narrow: {
       about: 'Same companion interactions at narrow width',
       viewport: { width: 360, height: 400 },
@@ -86,6 +90,14 @@ export default {
     await page.locator('[contenteditable="true"]').waitFor();
   },
   async check(page, ui) {
+    if (ui.case === 'custom-effects') {
+      const characters = page.locator('[data-effect]');
+      assert.equal(await characters.count(), 1);
+      assert.equal(await characters.first().getAttribute('data-effect'), 'whale');
+      assert.equal(await page.locator('.winter-cap, .winter-mascot').count(), 0);
+      await ui.capture('custom-effect');
+      return;
+    }
     if (ui.case === 'late-attachment') {
       await page.locator('input[type="file"]').setInputFiles({
         name: 'late.png', mimeType: 'image/png', buffer: Buffer.from('fixture-image-bytes'),

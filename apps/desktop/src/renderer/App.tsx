@@ -15,6 +15,7 @@ import { useNewMakerPrefsOwnerResync } from '@/hooks/useNewMakerPrefsOwnerResync
 import { useDisableContextMenu } from '@/hooks/useDisableContextMenu';
 import { ThemeProvider } from '@/hooks/useTheme';
 import { WallpaperSettingsProvider } from '@/hooks/useWallpaperSettings';
+import { CustomEffectsBackground } from '@/customEffects/CustomEffectsBackground';
 import { FontSettingsProvider } from '@/hooks/useFontSettings';
 import { LocaleProvider, useLocale } from '@/hooks/useLocale';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
@@ -504,6 +505,7 @@ export function App() {
     <ThemeProvider>
       <FontSettingsProvider>
         <WallpaperSettingsProvider>
+          {!isSecondaryWindow() && !isSidebarWindow() && <CustomEffectsBackground />}
           <LocaleProvider syncHostOnMount={!isSecondaryWindow()}>
             <AppPreferenceControl />
             <ConfirmDialogProvider>

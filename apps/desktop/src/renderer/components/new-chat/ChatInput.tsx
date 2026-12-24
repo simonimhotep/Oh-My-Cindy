@@ -2,6 +2,8 @@ import { isWindowSlashCommand } from '@/../shared/windowSlashCommands';
 import '@/styles/chatContentDirection.css';
 import { TaskPetInput } from '@/cindy-brain/ComposerPetSlot';
 import { WinterCap } from '@/components/xmas/WinterDecor';
+import { ComposerEffects } from '@/customEffects/ComposerEffects';
+import { useCustomEffectsPreferences } from '@/customEffects/customEffectsPreferences';
 import {
   useCallback,
   useEffect,
@@ -1081,6 +1083,8 @@ export function ChatInput({
   sharedRemoteModelDisplay,
   selectedFavoriteUid = null,
 }: ChatInputProps) {
+  const { composer: customComposerEffect } = useCustomEffectsPreferences();
+  const customComposerActive = customComposerEffect !== 'off';
   const pluginEngineActive = !!pluginEngineSession || (!sessionId && !!pluginEngines?.active);
   const pluginEnginePermissionModes = useMemo(() => {
     if (pluginEngineSession) return pluginEngineSession.engine?.permissionModes ?? PLUGIN_ENGINE_FALLBACK_PERMISSION_MODES;
@@ -8962,7 +8966,10 @@ export function ChatInput({
         composerHeaderTarget && createPortal(pluginHeader, composerHeaderTarget)}
       <div ref={paletteAnchorRef} className="relative w-full">
         {composerRegionVisible && <TaskPetInput anchor={paletteAnchorRef} editor={editor}>
-          {active => <WinterCap editor={editor} mascot={!active && Boolean(sessionId)} busy={showStopButton} />}
+          {active => <>
+            {!customComposerActive && <WinterCap editor={editor} mascot={!active && Boolean(sessionId)} busy={showStopButton} />}
+            <ComposerEffects effect={customComposerEffect} hidden={active} />
+          </>}
         </TaskPetInput>}
         <ComposerCard
           ref={mergedCardRef}
