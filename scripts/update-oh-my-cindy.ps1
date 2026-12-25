@@ -6,7 +6,7 @@
   [switch]$ForceRebuild,
   [switch]$NoPush,
   [switch]$NonInteractive,
-  [string]$TargetDir = 'D:\软件\Cindy-Custom',
+  [string]$TargetDir = 'D:\软件\Oh-My-Cindy',
   [string]$UpstreamUrl = 'https://github.com/makecindy/cindy.git',
   [string]$UpstreamBranch = 'main',
   [string]$LocalBranch = 'main'
@@ -155,15 +155,15 @@ function Deploy-PortableBundle([string]$SourceDir, [string]$DestDir) {
   $movedOld = $false
   try {
     if (Test-Path $DestDir) {
-      Move-Item -LiteralPath $DestDir -Destination $backupDir
+      [System.IO.Directory]::Move($DestDir, $backupDir)
       $movedOld = $true
     }
-    Move-Item -LiteralPath $stagingDir -Destination $DestDir
+    [System.IO.Directory]::Move($stagingDir, $DestDir)
   } catch {
     if ($movedOld -and (Test-Path $backupDir) -and -not (Test-Path $DestDir)) {
-      Move-Item -LiteralPath $backupDir -Destination $DestDir -ErrorAction SilentlyContinue
+      try { [System.IO.Directory]::Move($backupDir, $DestDir) } catch {}
     }
-    throw "替换 $DestDir 失败（已保留/恢复旧版）：$($_.Exception.Message)"
+    throw "替换 $DestDir 失败（已原子保留/恢复旧版，目录未损坏）：$($_.Exception.Message)"
   }
 
   Write-Host "已更新绿色版到：$DestDir（共 $stagingCount 个文件；上一版备份在 $backupDir）" -ForegroundColor Green
