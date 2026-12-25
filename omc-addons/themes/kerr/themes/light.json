@@ -1,0 +1,21 @@
+{
+  "id": "omc-kerr-41b7ea012841-light",
+  "name": "卡冈图雅黑洞",
+  "type": "light",
+  "family": "omc-kerr-41b7ea012841",
+  "colors": {
+    "surface": "#f8f6f2",
+    "text-primary": "#1d1c1a",
+    "text-secondary": "#5c5850",
+    "border-default": "#ded8ce"
+  },
+  "appearance": {
+    "wallpaper": {
+      "resource": "asset:wallpaper",
+      "fallbackResource": "asset:fallback",
+      "visibility": 0.28,
+      "blur": 0,
+      "motion": "dynamic"
+    }
+  }
+}

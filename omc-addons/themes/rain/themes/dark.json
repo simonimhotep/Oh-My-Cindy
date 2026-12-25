@@ -1,0 +1,21 @@
+{
+  "id": "omc-rain-631ace06e3a8-dark",
+  "name": "夜雨闪电",
+  "type": "dark",
+  "family": "omc-rain-631ace06e3a8",
+  "colors": {
+    "surface": "#0e131d",
+    "text-primary": "#eff4fc",
+    "text-secondary": "#a6b5cc",
+    "border-default": "#283449"
+  },
+  "appearance": {
+    "wallpaper": {
+      "resource": "asset:wallpaper",
+      "fallbackResource": "asset:fallback",
+      "visibility": 0.78,
+      "blur": 0,
+      "motion": "dynamic"
+    }
+  }
+}

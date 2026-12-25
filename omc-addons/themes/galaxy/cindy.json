@@ -1,0 +1,20 @@
+{
+  "formatVersion": 2,
+  "type": "theme",
+  "themes": [
+    "themes/dark.json",
+    "themes/light.json"
+  ],
+  "resources": [
+    {
+      "id": "wallpaper",
+      "kind": "video",
+      "path": "assets/wallpaper.mp4"
+    },
+    {
+      "id": "fallback",
+      "kind": "image",
+      "path": "assets/fallback.webp"
+    }
+  ]
+}

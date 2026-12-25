@@ -1,0 +1,21 @@
+{
+  "id": "omc-galaxy-2e8d8e614a35-light",
+  "name": "旋转银河系",
+  "type": "light",
+  "family": "omc-galaxy-2e8d8e614a35",
+  "colors": {
+    "surface": "#f5f7fb",
+    "text-primary": "#181d29",
+    "text-secondary": "#525c73",
+    "border-default": "#d5dce9"
+  },
+  "appearance": {
+    "wallpaper": {
+      "resource": "asset:wallpaper",
+      "fallbackResource": "asset:fallback",
+      "visibility": 0.28,
+      "blur": 0,
+      "motion": "dynamic"
+    }
+  }
+}

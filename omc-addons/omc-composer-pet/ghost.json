@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 3,
+  "minCindyVersion": "0.1.206",
+  "id": "omc-composer-pet",
+  "name": "鲸鱼娘 & Dario 桌宠",
+  "version": "1.0.0",
+  "kind": "chip",
+  "entry": "main.js",
+  "icon": "assets/icon.png",
+  "description": "在桌面聊天输入框上挂载鲸鱼娘或 Dario 桌面角色，支持右键切换、自由拖动和轻交互。",
+  "readme": {
+    "en": "intro/en.md",
+    "zh-CN": "intro/zh-CN.md"
+  },
+  "locales": {
+    "en": "locales/en.json",
+    "zh-CN": "locales/zh-CN.json"
+  },
+  "mcpApps": {
+    "ui": {
+      "resources": [
+        {
+          "uri": "ui://pet",
+          "file": "ui/pet.html"
+        }
+      ],
+      "tools": {}
+    },
+    "host": {
+      "views": [
+        {
+          "id": "pet",
+          "title": "鲸鱼娘 & Dario",
+          "resourceUri": "ui://pet",
+          "scope": "global"
+        }
+      ],
+      "settings": [
+        {
+          "id": "character",
+          "title": "当前角色",
+          "type": "string",
+          "default": "whale",
+          "options": [
+            {
+              "label": "鲸鱼娘",
+              "value": "whale"
+            },
+            {
+              "label": "Dario Amodei",
+              "value": "dario"
+            }
+          ]
+        },
+        {
+          "id": "perch_ratio",
+          "title": "停靠位置比例",
+          "type": "number",
+          "default": -1,
+          "min": -1,
+          "max": 1
+        }
+      ],
+      "composerPet": {
+        "view": "pet",
+        "width": 52,
+        "height": 56,
+        "overhang": 4,
+        "hitArea": [
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 48,
+            "y": 2
+          },
+          {
+            "x": 48,
+            "y": 52
+          },
+          {
+            "x": 4,
+            "y": 52
+          }
+        ],
+        "menu": [
+          {
+            "id": "whale",
+            "title": "切换为鲸鱼娘"
+          },
+          {
+            "id": "dario",
+            "title": "切换为 Dario Amodei"
+          },
+          {
+            "id": "reset-pos",
+            "title": "恢复默认停靠位"
+          }
+        ]
+      }
+    }
+  }
+}
