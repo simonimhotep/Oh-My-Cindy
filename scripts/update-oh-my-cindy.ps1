@@ -1,7 +1,11 @@
 ﻿param(
+  [ValidateSet('stable', 'beta', 'main')]
+  [string]$Channel = 'stable',
+  [string]$TargetRef = '',
   [switch]$CheckOnly,
   [switch]$ForceRebuild,
   [switch]$NoPush,
+  [switch]$NonInteractive,
   [string]$TargetDir = 'D:\软件\Cindy-Custom',
   [string]$UpstreamUrl = 'https://github.com/makecindy/cindy.git',
   [string]$UpstreamBranch = 'main',
@@ -58,15 +62,42 @@ function Ensure-UpstreamRemote {
   }
 }
 
+function Resolve-UpstreamTarget {
+  if ($TargetRef) {
+    $sha = Get-GitOutput @('rev-parse', '--verify', "$TargetRef^{commit}")
+    $ver = if ($TargetRef -match '^v(\d+\.\d+\.\d+.*)$') { $Matches[1] } else { '' }
+    return @{ Ref = $TargetRef; Label = $TargetRef; Sha = $sha; AppVersion = $ver }
+  }
+
+  if ($Channel -eq 'main') {
+    $ref = "upstream/$UpstreamBranch"
+    $sha = Get-GitOutput @('rev-parse', '--verify', "$ref^{commit}")
+    return @{ Ref = $ref; Label = $ref; Sha = $sha; AppVersion = '' }
+  }
+
+  $tagsRaw = Get-GitOutput @('tag', '--list', 'v*', '--merged', "upstream/$UpstreamBranch", '--sort=-creatordate')
+  $tags = @($tagsRaw -split "`r?`n" | Where-Object { $_ })
+  $pattern = if ($Channel -eq 'stable') { '^v\d+\.\d+\.\d+$' } else { '^v\d+\.\d+\.\d+(-beta)?$' }
+  $matched = @($tags | Where-Object { $_ -match $pattern })
+  if ($matched.Count -eq 0) {
+    throw "未在 upstream/$UpstreamBranch 上找到匹配的 $Channel 版本 tag。"
+  }
+
+  $picked = $matched[0]
+  $sha = Get-GitOutput @('rev-parse', '--verify', "$picked^{commit}")
+  $ver = $picked.TrimStart('v')
+  return @{ Ref = $picked; Label = "$picked ($Channel)"; Sha = $sha; AppVersion = $ver }
+}
+
 function Assert-CleanMainCheckout {
   $currentBranch = Get-GitOutput @('branch', '--show-current')
   if ($currentBranch -ne $LocalBranch) {
     throw "当前分支是 '$currentBranch'，请先切到 '$LocalBranch' 分支再运行一键更新。"
   }
-  $dirty = Get-GitOutput @('status', '--porcelain', '--untracked-files=all')
-  $realDirty = @($dirty -split "`r?`n" | Where-Object { $_ -and ($_ -notmatch '^\?\? \.omc/') })
+  $dirty = Get-GitOutput @('status', '--porcelain', '--untracked-files=no')
+  $realDirty = @($dirty -split "`r?`n" | Where-Object { $_ })
   if ($realDirty.Count -gt 0) {
-    throw "工作区有未提交改动，已中止以防覆盖：`n$($realDirty -join "`n")"
+    throw "工作区有未提交的已跟踪文件改动，已中止以防覆盖：`n$($realDirty -join "`n")"
   }
 }
 
@@ -79,7 +110,11 @@ function Wait-UntilPortableClosed([string]$InstallDir) {
     if ($running.Count -eq 0) {
       return
     }
-    Write-Host "检测到绿色版 Cindy 正在运行（PID: $(($running | ForEach-Object { $_.Id }) -join ', ')）。" -ForegroundColor Yellow
+    $pids = ($running | ForEach-Object { $_.Id }) -join ', '
+    if ($NonInteractive) {
+      throw "检测到绿色版 Cindy 正在运行（PID: $pids），请先彻底退出后重试。"
+    }
+    Write-Host "检测到绿色版 Cindy 正在运行（PID: $pids）。" -ForegroundColor Yellow
     Write-Host '请先彻底退出 Cindy（含右下角托盘图标），然后按回车继续（或按 Ctrl+C 取消）...' -ForegroundColor Yellow
     [void](Read-Host)
   }
@@ -134,25 +169,29 @@ function Deploy-PortableBundle([string]$SourceDir, [string]$DestDir) {
   Write-Host "已更新绿色版到：$DestDir（共 $stagingCount 个文件；上一版备份在 $backupDir）" -ForegroundColor Green
 }
 
-Write-Host "=== Oh-My-Cindy 一键同步更新（仓库：$RepoRoot）===" -ForegroundColor Green
+Write-Host "=== Oh-My-Cindy 一键同步更新（通道：$Channel；仓库：$RepoRoot）===" -ForegroundColor Green
 
 Ensure-UpstreamRemote
 
-Write-Step "拉取官方最新代码（upstream/$UpstreamBranch）"
-Invoke-Checked -FilePath 'git' -Arguments @('fetch', 'upstream', $UpstreamBranch)
+Write-Step "拉取官方最新代码与版本标签（upstream/$UpstreamBranch + tags）"
+Invoke-Checked -FilePath 'git' -Arguments @('fetch', 'upstream', $UpstreamBranch, '--tags')
 
-$countsRaw = Get-GitOutput @('rev-list', '--left-right', '--count', "upstream/$UpstreamBranch...$LocalBranch")
+$target = Resolve-UpstreamTarget
+$targetRef = $target.Ref
+$targetShort = $target.Sha.Substring(0, 10)
+
+$countsRaw = Get-GitOutput @('rev-list', '--left-right', '--count', "$targetRef...$LocalBranch")
 $parts = $countsRaw -split '\s+'
 $behindCount = [int]$parts[0]
 $aheadCount = [int]$parts[1]
 $localHead = Get-GitOutput @('rev-parse', '--short', $LocalBranch)
-$upstreamHead = Get-GitOutput @('rev-parse', '--short', "upstream/$UpstreamBranch")
 
-Write-Host "当前状态：本地 $LocalBranch ($localHead) 领先官方 $aheadCount 个提交，落后官方 $behindCount 个提交（upstream/$UpstreamBranch = $upstreamHead）。"
+Write-Host "目标基线：$($target.Label)（$targetShort）"
+Write-Host "当前状态：本地 $LocalBranch ($localHead) 领先目标 $aheadCount 个提交，落后目标 $behindCount 个提交。"
 
 if ($behindCount -gt 0) {
   Write-Host "`n官方新增提交预览（最多显示 15 条）：" -ForegroundColor Yellow
-  $preview = Get-GitOutput @('log', '--oneline', '-n', '15', "$LocalBranch..upstream/$UpstreamBranch")
+  $preview = Get-GitOutput @('log', '--oneline', '-n', '15', "$LocalBranch..$targetRef")
   Write-Host $preview
 }
 
@@ -164,16 +203,16 @@ if ($CheckOnly) {
 Assert-CleanMainCheckout
 
 if ($behindCount -eq 0 -and -not $ForceRebuild) {
-  Write-Host "`n当前已基于最新官方代码，无需重新打包（如需强制重打请加 -ForceRebuild）。" -ForegroundColor Green
+  Write-Host "`n当前已基于最新目标版本 $($target.Label)，无需重新打包（如需强制重打请加 -ForceRebuild）。" -ForegroundColor Green
   exit 0
 }
 
 $didRebase = $false
 if ($behindCount -gt 0) {
-  Write-Step "将 Oh-My-Cindy 改动 rebase 到 upstream/$UpstreamBranch（$upstreamHead）"
+  Write-Step "将 Oh-My-Cindy 改动 rebase 到 $($target.Label)（$targetShort）"
   Push-Location $RepoRoot
   try {
-    & git rebase "upstream/$UpstreamBranch"
+    & git rebase $targetRef
     if ($LASTEXITCODE -ne 0) {
       Write-Host "`n检测到与官方更新冲突，正在自动回退 rebase 以保护当前工作区..." -ForegroundColor Red
       & git rebase --abort
@@ -221,6 +260,7 @@ $prevEnv = @{
   VITE_CINDY_AUTH_REGION = $env:VITE_CINDY_AUTH_REGION
   VITE_ENDPOINT_MANIFEST_BASE_URL = $env:VITE_ENDPOINT_MANIFEST_BASE_URL
   VITE_ENDPOINT_MANIFEST_PEER_BASE_URL = $env:VITE_ENDPOINT_MANIFEST_PEER_BASE_URL
+  APP_VERSION = $env:APP_VERSION
 }
 
 try {
@@ -229,6 +269,9 @@ try {
   $env:VITE_CINDY_AUTH_REGION = $endpointEnv.VITE_CINDY_AUTH_REGION
   $env:VITE_ENDPOINT_MANIFEST_BASE_URL = $endpointEnv.VITE_ENDPOINT_MANIFEST_BASE_URL
   $env:VITE_ENDPOINT_MANIFEST_PEER_BASE_URL = $endpointEnv.VITE_ENDPOINT_MANIFEST_PEER_BASE_URL
+  if ($target.AppVersion) {
+    $env:APP_VERSION = $target.AppVersion
+  }
 
   Invoke-Checked -FilePath 'node' -Arguments @(
     'scripts/forge-cli.mjs', 'package', '--platform', 'win32', '--arch', 'x64'
@@ -250,4 +293,4 @@ if (-not $NoPush -and $didRebase) {
   Invoke-Checked -FilePath 'git' -Arguments @('push', '--force-with-lease', 'origin', $LocalBranch)
 }
 
-Write-Host "`n=== Oh-My-Cindy 更新全部完成！双击 $TargetDir\Cindy.exe 即可使用最新原版 + 自定义特效 ===" -ForegroundColor Green
+Write-Host "`n=== Oh-My-Cindy 更新全部完成！双击 $TargetDir\Cindy.exe 即可使用 $($target.Label) + 自定义特效 ===" -ForegroundColor Green
